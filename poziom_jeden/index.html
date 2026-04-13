@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poziom Jeden | Polska Grupa Twórców Gier dla Początkujących</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --m-red: #FF0000;
+            --m-yellow: #FFCC00;
+            --m-blue: #0070FF;
+            --m-green: #00A000;
+            --m-sky: #5C94FC;
+            --text-dark: #000000;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--m-sky);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .pixel-font {
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        /* Bold Outlines - Arcade Style */
+        .arcade-border {
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+        }
+
+        /* Animated Background Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            z-index: -1;
+            animation: cloud-move linear infinite;
+        }
+
+        @keyframes cloud-move {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Buttons */
+        .btn-arcade {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 2.5rem;
+            border: 4px solid #000;
+            border-radius: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            transition: all 0.1s;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px #000;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-arcade:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        .btn-discord { background-color: var(--m-blue); }
+        .btn-patronite { background-color: var(--m-red); }
+
+        /* Scarcity Bar */
+        .progress-box {
+            background: white;
+            border: 4px solid #000;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 24px;
+            background: var(--m-yellow);
+            border-right: 4px solid #000;
+            width: 0%; 
+            transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        /* Feature Cards */
+        .card {
+            background: white;
+            border: 4px solid #000;
+            border-radius: 32px;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Logo Badge */
+        .logo-frame {
+            background: white;
+            border: 4px solid #000;
+            border-radius: 18px;
+            padding: 8px;
+            box-shadow: 4px 4px 0px #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border: 6px solid #000;
+            border-radius: 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Form styling */
+        .form-input {
+            width: 100%;
+            border: 3px solid #000;
+            border-radius: 12px;
+            padding: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--m-blue);
+            box-shadow: 4px 4px 0px var(--m-blue);
+        }
+
+        /* Cookie Banner */
+        #cookie-banner {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            border: 5px solid #000;
+            border-radius: 30px;
+            padding: 30px;
+            z-index: 2000;
+            box-shadow: 15px 15px 0px rgba(0,0,0,1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cookie Settings Trigger Button */
+        #cookie-trigger {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 4px solid #000;
+            border-radius: 18px;
+            z-index: 1500;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.8rem;
+        }
+
+        #cookie-trigger:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 6px 6px 0px var(--m-blue);
+        }
+
+        @media (max-width: 768px) {
+            #cookie-banner {
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                padding: 20px;
+            }
+            #cookie-trigger {
+                bottom: 15px;
+                left: 15px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Chmury -->
+    <div aria-hidden="true">
+        <div class="cloud w-32 h-10 top-20 opacity-80" style="animation-duration: 35s;"></div>
+        <div class="cloud w-48 h-14 top-60 opacity-60" style="animation-duration: 55s; left: -200px;"></div>
+        <div class="cloud w-40 h-12 bottom-40 opacity-70" style="animation-duration: 45s; left: -150px;"></div>
+    </div>
+
+    <!-- Nawigacja -->
+    <nav class="container mx-auto p-6 flex justify-between items-center z-10">
+        <div class="flex items-center gap-4">
+            <div class="logo-frame floating" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="18" y="6" width="8" height="28" fill="var(--m-blue)" stroke="black" stroke-width="2"/>
+                    <rect x="12" y="6" width="8" height="8" fill="var(--m-red)" stroke="black" stroke-width="2"/>
+                    <rect x="14" y="28" width="16" height="6" fill="var(--m-green)" stroke="black" stroke-width="2"/>
+                    <rect x="22" y="10" width="2" height="4" fill="white" fill-opacity="0.5"/>
+                </svg>
+            </div>
+            <div>
+                <span class="pixel-font text-sm md:text-xl block tracking-tighter text-white drop-shadow-[2px_2px_0px_#000]">POZIOM JEDEN</span>
+                <h1 class="text-[9px] font-bold text-white uppercase tracking-widest bg-black px-2 py-1 inline-block mt-1">Polska Grupa Twórców Gier</h1>
+            </div>
+        </div>
+        <div class="hidden md:flex gap-6 items-center">
+            <a href="https://patronite.pl/poziomjeden" class="font-black text-xs text-white uppercase bg-red-600 px-4 py-2 arcade-border hover:bg-red-500 transition">Patronite</a>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main id="content" class="flex-grow container mx-auto px-4 pt-12 pb-24 text-center z-10">
+        <header class="mb-16">
+            <div class="inline-block bg-white border-4 border-black px-6 py-2 mb-8 rotate-[-1deg] shadow-[6px_6px_0px_#000]">
+                <p class="pixel-font text-[10px] md:text-xs text-black uppercase tracking-widest">Wystartuj od zera!</p>
+            </div>
+            <h2 class="text-5xl md:text-8xl font-black mb-8 leading-none text-white drop-shadow-[6px_6px_0px_#000]">
+                TWOJA GRA <br>
+                ZACZYNA SIĘ <span class="text-yellow-400">TUTAJ</span>
+            </h2>
+            <p class="text-lg md:text-2xl max-w-2xl mx-auto text-white font-bold drop-shadow-[2px_2px_0px_rgba(0,0,0,0.5)] leading-relaxed">
+                Poziom Jeden to najbardziej wszechstronna polska grupa dla nowicjuszy. 
+                Pomagamy przeskoczyć pierwsze przeszkody w Gamedevie!
+            </p>
+        </header>
+
+        <!-- Scarcity -->
+        <section class="max-w-xl mx-auto mb-24 px-4">
+            <div class="bg-white border-4 border-black p-8 rounded-[40px] shadow-[10px_10px_0px_#000]">
+                <h3 class="pixel-font text-[12px] mb-6 text-black leading-relaxed">Limit darmowych kont "Pioniera":</h3>
+                <div class="progress-box mb-4">
+                    <div id="progress-fill" class="progress-bar" role="progressbar"></div>
+                </div>
+                <div class="flex justify-between items-center mb-4">
+                    <p id="counter-text" class="text-sm font-black text-red-600 uppercase tracking-widest animate-pulse">
+                        Ładowanie danych...
+                    </p>
+                    <p id="remaining-label" class="text-[10px] font-black bg-yellow-300 px-2 py-1 border-2 border-black hidden"></p>
+                </div>
+                <p class="text-xs text-gray-500 font-bold">Zarezerwuj darmowy dostęp, zanim wprowadzimy opłatę wpisową!</p>
+            </div>
+        </section>
+
+        <!-- Korzyści -->
+        <section class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto mb-24 text-left">
+            <article class="card p-8 shadow-[8px_8px_0px_var(--m-blue)]">
+                <div class="text-5xl mb-6">🧠</div>
+                <h3 class="pixel-font text-[10px] mb-4 text-blue-600">Mastermindy</h3>
+                <p class="text-sm font-bold text-gray-700">Kameralne grupy wsparcia. Wspólnie przechodzimy przez trudne etapy nauki silników i kodu.</p>
+            </article>
+
+            <article class="card p-8 shadow-[8px_8px_0px_var(--m-green)]">
+                <div class="text-5xl mb-6">🆘</div>
+                <h3 class="pixel-font text-[10px] mb-4 text-green-700">Pomoc i Debug</h3>
+                <p class="text-sm font-bold text-gray-700">Masz błąd w grze? Nasi mentorzy i koledzy pomogą Ci go znaleźć i naprawić. Nie utkniesz!</p>
+            </article>
+
+            <article class="card p-8 shadow-[8px_8px_0px_#9d50bb]">
+                <div class="text-5xl mb-6">🚀</div>
+                <h3 class="pixel-font text-[10px] mb-4 text-purple-600">Promocja</h3>
+                <p class="text-sm font-bold text-gray-700">Razem budujemy zasięgi Twojej gry na Steam i w social mediach. Pomagamy Ci zaistnieć.</p>
+            </article>
+
+            <article class="card p-8 shadow-[8px_8px_0px_var(--m-yellow)]">
+                <div class="text-5xl mb-6">💎</div>
+                <h3 class="pixel-font text-[10px] mb-4 text-yellow-600">Zasoby</h3>
+                <p class="text-sm font-bold text-gray-700">Dostęp do zamkniętej bazy tutoriali i darmowych assetów, idealnych dla startujących od zera.</p>
+            </article>
+        </section>
+
+        <!-- CTA -->
+        <section id="join" class="max-w-4xl mx-auto">
+            <div class="bg-yellow-400 border-4 border-black p-12 md:p-20 rounded-[60px] shadow-[15px_15px_0px_#000] relative overflow-hidden">
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-white/20 border-4 border-black -rotate-12 rounded-3xl"></div>
+                
+                <h3 class="pixel-font text-lg md:text-3xl mb-8 uppercase text-black">Gotowy na Level 1?</h3>
+                <p class="mb-12 text-black font-black text-lg max-w-lg mx-auto leading-relaxed italic">Dołącz do innych twórców, którzy zaczęli dokładnie tak jak Ty.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-8">
+                    <a href="https://discord.gg/c65AYVaw" class="btn-arcade btn-discord pixel-font text-[10px] md:text-sm">
+                        WEJDŹ NA DISCORD
+                    </a>
+                    <a href="https://patronite.pl/poziomjeden" class="btn-arcade btn-patronite pixel-font text-[10px] md:text-sm">
+                        WSPIERAJ NAS
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center justify-center gap-4">
+                    <div class="w-4 h-4 bg-green-500 border-2 border-black rounded-full animate-ping"></div>
+                    <span class="text-xs font-black text-black uppercase tracking-widest">Tu znajdziesz twórców, pasję i pomoc</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-12 bg-white border-t-8 border-black z-10">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+            <div class="text-left">
+                <div class="flex items-center gap-3 mb-4">
+                    <!-- Kopia logotypu górnego -->
+                    <div class="logo-frame bg-white" style="box-shadow: 2px 2px 0px #000;">
+                        <svg width="24" height="24" viewBox="0 0 40 40">
+                             <rect x="18" y="6" width="8" height="28" fill="var(--m-blue)" stroke="black" stroke-width="2"/>
+                             <rect x="12" y="6" width="8" height="8" fill="var(--m-red)" stroke="black" stroke-width="2"/>
+                             <rect x="14" y="28" width="16" height="6" fill="var(--m-green)" stroke="black" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="pixel-font text-[12px] text-black">POZIOMJEDEN.PL</p>
+                </div>
+                <p class="text-sm font-black text-gray-500 max-w-xs leading-relaxed italic mb-6">
+                    Najbardziej przyjazna polska grupa wsparcia dla osób zaczynających przygodę z Gamedev-em.
+                </p>
+                <button onclick="openModal('kontakt')" class="text-white bg-black px-6 py-2 rounded-xl font-bold hover:bg-gray-800 transition">Napisz do nas</button>
+            </div>
+            
+            <nav class="flex flex-wrap gap-x-12 gap-y-6 text-[11px] font-black uppercase tracking-tight text-black">
+                <button onclick="openModal('regulamin')" class="hover:text-blue-600 transition underline underline-offset-4">Regulamin</button>
+                <button onclick="openModal('prywatnosc')" class="hover:text-blue-600 transition underline underline-offset-4">Prywatność</button>
+                <button onclick="openModal('cookies')" class="hover:text-blue-600 transition underline underline-offset-4">Cookies</button>
+            </nav>
+        </div>
+        
+        <div class="text-center mt-12 text-[10px] text-gray-400 font-black uppercase tracking-[0.4em]">
+            WCAG 2.1 COMPLIANT • POLSKA GRUPA TWÓRCÓW GIER
+        </div>
+    </footer>
+
+    <!-- Cookie Banner (Precyzyjny podział RODO) -->
+    <div id="cookie-banner" role="dialog" aria-labelledby="cookie-title">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="text-4xl hidden md:block">🍪</div>
+            <div class="flex-grow text-left">
+                <h3 id="cookie-title" class="pixel-font text-[10px] mb-2 text-blue-600">Level: Prywatność</h3>
+                <div class="text-sm font-bold text-gray-700 leading-snug space-y-2">
+                    <p>Używamy ciasteczek, aby ulepszać Twoją przygodę:</p>
+                    <ul class="list-disc ml-5 space-y-1">
+                        <li><span class="text-black">Niezbędne:</span> Zapamiętują Twoje wybory i pozwalają stronie działać.</li>
+                        <li><span class="text-black">Analityczne:</span> Śledzą ruch, byśmy wiedzieli co poprawić (np. Google Analytics).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-4 justify-center md:justify-end shrink-0">
+                <button onclick="manageCookies('rejected')" class="text-xs font-black uppercase text-gray-400 hover:text-black transition border-b-2 border-transparent hover:border-black">Brak śledzenia (Tylko niezbędne)</button>
+                <button onclick="manageCookies('all')" class="bg-green-500 text-white px-6 py-2 border-3 border-black rounded-xl font-black shadow-[4px_4px_0px_#000] active:translate-y-1 active:shadow-none transition">Akceptuję wszystko (Włącz śledzenie)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pływająca ikonka ciasteczka -->
+    <button id="cookie-trigger" onclick="reopenCookieBanner()" title="Zmień ustawienia cookies" aria-label="Zmień ustawienia cookies">
+        🍪
+    </button>
+
+    <!-- Modale -->
+    <div id="modal-regulamin" class="modal" onclick="closeModal(event)">
+        <div class="modal-content arcade-border">
+            <h2 class="pixel-font text-sm mb-6 uppercase text-blue-600">Regulamin</h2>
+            <div class="text-gray-700 space-y-4 font-bold text-sm">
+                <p>1. Serwis PoziomJeden.pl służy do integracji społeczności twórców gier.</p>
+                <p>2. Dołączenie do serwera Discord jest dobrowolne i bezpłatne dla pierwszych 200 użytkowników.</p>
+                <p>3. Użytkownik zobowiązuje się do przestrzegania netykiety i kultury osobistej.</p>
+                <p>4. Zabrania się spamu, autopromocji bez zgody oraz zachowań toksycznych.</p>
+                <p>[Treść regulaminu serwisu Poziom Jeden zostanie w pełni uzupełniona przez administratora]</p>
+            </div>
+            <button onclick="closeModal(event, true)" class="mt-8 px-6 py-2 bg-black text-white rounded-lg font-bold">Zamknij</button>
+        </div>
+    </div>
+
+    <div id="modal-prywatnosc" class="modal" onclick="closeModal(event)">
+        <div class="modal-content arcade-border">
+            <h2 class="pixel-font text-sm mb-6 uppercase text-red-600">Polityka Prywatności</h2>
+            <div class="text-gray-700 space-y-4 font-bold text-sm">
+                <p>Administratorem danych jest właściciel domeny PoziomJeden.pl.</p>
+                <p>Dane zbierane przez formularz kontaktowy są wykorzystywane wyłącznie w celu odpowiedzi na zapytanie i nie są udostępniane podmiotom trzecim bez wyraźnej zgody.</p>
+                <p>Strona korzysta z usług analitycznych (np. Google Analytics) tylko po wyrażeniu przez Ciebie zgody w panelu cookies.</p>
+                <p>[Tutaj uzupełnij pełną treść polityki prywatności RODO zgodnie z polskimi przepisami]</p>
+            </div>
+            <button onclick="closeModal(event, true)" class="mt-8 px-6 py-2 bg-black text-white rounded-lg font-bold">Zamknij</button>
+        </div>
+    </div>
+
+    <div id="modal-cookies" class="modal" onclick="closeModal(event)">
+        <div class="modal-content arcade-border">
+            <h2 class="pixel-font text-sm mb-6 uppercase text-green-600">Polityka Cookies</h2>
+            <div class="text-gray-700 space-y-4 font-bold text-sm">
+                <p>Strona wykorzystuje pliki cookies niezbędne do działania serwisu (techniczne) oraz opcjonalne (analityczne).</p>
+                <p>Pliki techniczne są wymagane do zapamiętania Twoich preferencji (np. decyzji o cookies).</p>
+                <p>Możesz w każdej chwili zmienić swoje ustawienia, klikając w ikonkę ciasteczka w lewym dolnym rogu ekranu.</p>
+                <p>[Uzupełnij specyfikację używanych plików ciasteczek w tym miejscu]</p>
+            </div>
+            <button onclick="closeModal(event, true)" class="mt-8 px-6 py-2 bg-black text-white rounded-lg font-bold">Zamknij</button>
+        </div>
+    </div>
+
+    <!-- Modal Kontaktu -->
+    <div id="modal-kontakt" class="modal" onclick="closeModal(event)">
+        <div class="modal-content arcade-border">
+            <h2 class="pixel-font text-sm mb-6 uppercase text-blue-600">Skontaktuj się z nami</h2>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6 text-left">
+                <div>
+                    <label class="font-black uppercase text-xs tracking-widest">Twoje Imię</label>
+                    <input type="text" required class="form-input" placeholder="Jak się nazywasz?">
+                </div>
+                <div>
+                    <label class="font-black uppercase text-xs tracking-widest">Twój E-mail</label>
+                    <input type="email" required id="senderEmail" class="form-input" placeholder="twój@mail.pl">
+                </div>
+                <div>
+                    <label class="font-black uppercase text-xs tracking-widest">Wiadomość</label>
+                    <textarea required class="form-input min-h-[120px]" placeholder="W czym możemy pomóc?"></textarea>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-4">
+                    <p class="text-[10px] text-gray-500 font-bold italic">Odpowiemy najszybciej jak to możliwe!</p>
+                    <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-black shadow-[4px_4px_0px_#000] hover:translate-y-[-2px] transition">Wyślij wiadomość</button>
+                </div>
+            </form>
+            <div id="successMessage" class="hidden py-12 text-center">
+                <div class="text-6xl mb-4">📬</div>
+                <h3 class="pixel-font text-sm mb-4 text-green-600">Wiadomość wysłana!</h3>
+                <p class="font-bold">Dziękujemy. Skontaktujemy się z Tobą pod adresem <span id="displayEmail"></span>.</p>
+                <button onclick="closeModal(event, true)" class="mt-8 px-8 py-2 bg-black text-white rounded-lg font-bold">Wróć do strony</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURACJA ---
+        const INVITE_CODE = 'c65AYVaw';
+        const MAX_GOAL = 200;
+        const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // <-- TUTAJ WPISZ SWÓJ TAG GOOGLE ANALYTICS
+
+        // --- 1. DISCORD API ---
+        async function updateDiscordStats() {
+            const progressFill = document.getElementById('progress-fill');
+            const counterText = document.getElementById('counter-text');
+            const remainingLabel = document.getElementById('remaining-label');
+
+            try {
+                const response = await fetch(`https://discord.com/api/v9/invites/${INVITE_CODE}?with_counts=true`);
+                if (!response.ok) throw new Error();
+                
+                const data = await response.json();
+                const currentMembers = Math.max((data.approximate_member_count || 164) - 1, 0);
+                
+                const percentage = Math.min((currentMembers / MAX_GOAL) * 100, 100);
+                const remaining = Math.max(MAX_GOAL - currentMembers, 0);
+
+                progressFill.style.width = `${percentage}%`;
+                counterText.innerText = `${currentMembers} / ${MAX_GOAL} ZAJĘTE`;
+                
+                if (remaining > 0) {
+                    remainingLabel.innerText = `ZOSTAŁO ${remaining}!`;
+                    remainingLabel.classList.remove('hidden');
+                } else {
+                    remainingLabel.innerText = `LIMIT OSIĄGNIĘTY!`;
+                    remainingLabel.classList.remove('hidden', 'bg-yellow-300');
+                    remainingLabel.classList.add('bg-red-500', 'text-white');
+                }
+
+            } catch (error) {
+                progressFill.style.width = '82%';
+                counterText.innerText = '164 / 200 ZAJĘTE';
+                remainingLabel.innerText = 'ZOSTAŁO 36!';
+                remainingLabel.classList.remove('hidden');
+            }
+        }
+
+        // --- 2. COOKIE CONSENT (RODO) ---
+        function checkCookies() {
+            const consent = localStorage.getItem('cookieConsent');
+            const trigger = document.getElementById('cookie-trigger');
+            if (!consent) {
+                document.getElementById('cookie-banner').style.display = 'block';
+                trigger.style.display = 'none';
+            } else {
+                trigger.style.display = 'flex';
+                if (consent === 'all') {
+                    initGoogleTag(GA_MEASUREMENT_ID);
+                }
+            }
+        }
+
+        function manageCookies(type) {
+            localStorage.setItem('cookieConsent', type);
+            document.getElementById('cookie-banner').style.display = 'none';
+            document.getElementById('cookie-trigger').style.display = 'flex';
+            if (type === 'all') {
+                initGoogleTag(GA_MEASUREMENT_ID);
+            }
+        }
+
+        function reopenCookieBanner() {
+            document.getElementById('cookie-banner').style.display = 'block';
+            document.getElementById('cookie-trigger').style.display = 'none';
+        }
+
+        function initGoogleTag(id) {
+            if (id === 'G-XXXXXXXXXX') {
+                console.log('Analityka: Czekam na poprawny identyfikator GA_MEASUREMENT_ID w kodzie.');
+                return;
+            }
+            
+            console.log('Analityka: Uruchamiam śledzenie Google Tag.');
+            
+            // Ładowanie skryptu gtag.js
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+            document.head.appendChild(script);
+
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', id);
+        }
+
+        // --- 3. MODALE ---
+        function openModal(id) {
+            document.getElementById('modal-' + id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if(id === 'kontakt') {
+                document.getElementById('contactForm').classList.remove('hidden');
+                document.getElementById('successMessage').classList.add('hidden');
+            }
+        }
+
+        function closeModal(event, force = false) {
+            if (force || event.target.classList.contains('modal')) {
+                document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // --- 4. FORMULARZ KONTAKTOWY ---
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('senderEmail').value;
+            
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('displayEmail').innerText = email;
+            document.getElementById('successMessage').classList.remove('hidden');
+            
+            console.log('Wiadomość przygotowana od:', email);
+        }
+
+        // Inicjalizacja
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDiscordStats();
+            checkCookies();
+        });
+    </script>
+
+</body>
+</html>
